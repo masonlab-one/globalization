@@ -68,8 +68,9 @@ The rules:
 - **Symbol or code.** The culture keeps its own symbol when its region uses the currency (`en-PK` + `PKR` reads `Rs`).
   Otherwise the ISO code replaces the symbol, because the symbol would name the wrong currency, and the code is spaced
   from the amount: `PKR 209,090.70`, `1.234,50 USD`.
-- **Digits after the decimal point** follow what people read for that currency (from the system's culture data):
-  `JPY 1,234`, `KWD 1,234.500`.
+- **Digits after the decimal point** are the currency's ISO 4217 minor units, the same on every machine:
+  `PKR 1,234.50`, `JPY 1,234`, `KWD 1,234.500`. Culture data differs here between ICU versions (some show rupees
+  without paisa), so it is not used.
 - **Date styles** (`DateFormatStyle`) replace the short date (`"d"`) with fixed separators: `Iso` 2026-10-15,
   `DayMonthYear` 15/10/2026, `MonthDayYear` 10/15/2026, `DayMonthNameYear` 15 Oct 2026 (month names stay the
   culture's). `Culture` keeps the culture's own.
@@ -96,10 +97,8 @@ Money.FormatLocal(209090.7m, "PKR", enGB); // "PKR 209,090.70": as the reader's 
 
 An unknown code throws `ArgumentException` rather than silently assuming two decimals.
 
-**Two kinds of decimals.** `Iso4217` and `Money` use ISO 4217 minor units, which is what ledgers and payment
-providers count in. Composed cultures show the digits the system's culture data (CLDR) uses for display, and for a few
-currencies the two differ: the Iraqi dinar has 3 minor units in ISO 4217 but is shown without decimals. Store and
-transmit with `Money`; display with the culture.
+Composed cultures and `Money` use the same ISO 4217 minor units, so what a page shows, what a record states and what
+a payment provider receives always agree.
 
 **Works without culture data.** The ISO table is built into the package, so `Iso4217` and `Money.FormatInvariant`
 work with `InvariantGlobalization` on (common in containers and native AOT), where .NET has no region data.
@@ -133,8 +132,9 @@ Culture strings come from ICU on Linux, macOS and Windows 10+, and change a litt
 package adds its own rules (the spaced code, date styles, grouping) on top and keeps everything else as the culture
 has it.
 
-The ISO 4217 table records the date of the list it was built from in `Iso4217.ListPublished`; new and withdrawn
-currencies arrive with package updates.
+The ISO 4217 table records the date of the list it was built from in `Iso4217.ListPublished`, plus the codes ISO
+added since (such as `XCG`, the Caribbean guilder). New currencies arrive with package updates. Withdrawn codes (such as
+`ANG` and `BGN`) stay in the table, so amounts stored in them still round and format.
 
 ## Licence
 

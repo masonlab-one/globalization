@@ -12,6 +12,8 @@ public sealed class Iso4217Tests
     [InlineData("KWD", 414, 3, "Kuwaiti Dinar")]
     [InlineData("IQD", 368, 3, "Iraqi Dinar")]
     [InlineData("CLF", 990, 4, "Unidad de Fomento")]
+    [InlineData("XCG", 532, 2, "Caribbean Guilder")]
+    [InlineData("ANG", 532, 2, "Netherlands Antillean Guilder")]
     public void A_listed_code_carries_its_number_minor_units_and_name(string code, int number, int minorUnits, string name)
     {
         var currency = Iso4217.Get(code);

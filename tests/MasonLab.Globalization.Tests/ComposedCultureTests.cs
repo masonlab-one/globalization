@@ -19,8 +19,10 @@ public sealed class ComposedCultureTests
 
         Assert.Equal(pakistan.NumberFormat.CurrencySymbol, culture.NumberFormat.CurrencySymbol);
         Assert.NotEqual("PKR", culture.NumberFormat.CurrencySymbol);
-        Assert.Equal(1234.5m.ToString("C", pakistan), 1234.5m.ToString("C", culture));
-        Assert.Equal((-1234.5m).ToString("C", pakistan), (-1234.5m).ToString("C", culture));
+        // Two decimals (paisa) from ISO 4217, whatever digits this machine's culture data shows for PKR.
+        Assert.Equal(2, culture.NumberFormat.CurrencyDecimalDigits);
+        Assert.Equal(1234.5m.ToString("C2", pakistan), 1234.5m.ToString("C", culture));
+        Assert.Equal((-1234.5m).ToString("C2", pakistan), (-1234.5m).ToString("C", culture));
         Assert.Equal("$1,234.50", 1234.5m.ToString("C", ComposedCulture.Create("en-US", "USD")));
     }
 
@@ -52,6 +54,17 @@ public sealed class ComposedCultureTests
         Assert.Equal(0, culture.NumberFormat.CurrencyDecimalDigits);
         Assert.Equal("JPY 1,234", 1234m.ToString("C", culture));
         Assert.Equal("KWD 1,234.500", 1234.5m.ToString("C", ComposedCulture.Create("en-US", "KWD")));
+    }
+
+    [Theory]
+    [InlineData("en-US", "PKR", 2)]
+    [InlineData("en-PK", "PKR", 2)]
+    [InlineData("ar-IQ", "IQD", 3)]
+    [InlineData("en-US", "IQD", 3)]
+    [InlineData("ja-JP", "JPY", 0)]
+    public void Amounts_show_the_iso_minor_units_on_every_machine(string name, string currency, int digits)
+    {
+        Assert.Equal(digits, ComposedCulture.Create(name, currency).NumberFormat.CurrencyDecimalDigits);
     }
 
     [Fact]

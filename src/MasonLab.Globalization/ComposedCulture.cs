@@ -17,8 +17,9 @@ namespace MasonLab.Globalization;
 /// (<c>en-US</c> with <c>PKR</c> reads "PKR 1,234.50", never "$1,234.50"), and the code is spaced from the amount.
 /// </para>
 /// <para>
-/// Amounts show the digits people read for the currency, from the system's culture data (CLDR). For the minor units a
-/// ledger or payment provider counts in, use <see cref="Iso4217"/> and <see cref="Money"/>.
+/// Amounts show the currency's ISO 4217 minor units (2 for <c>PKR</c>, 0 for <c>JPY</c>, 3 for <c>KWD</c>), the same
+/// digits <see cref="Money"/> rounds to. The system's culture data is not used for this: its display digits differ
+/// between ICU versions (some show <c>PKR</c> without paisa).
 /// </para>
 /// <para>One shared instance is built per combination, so calling this per request or per message is cheap.</para>
 /// </remarks>
@@ -47,12 +48,6 @@ public static class ComposedCulture
         .DistinctBy(culture => culture.Name, StringComparer.OrdinalIgnoreCase)
         .ToFrozenDictionary(culture => culture.Name, StringComparer.OrdinalIgnoreCase));
 
-    // ISO code -> the digits the system's culture data shows for it, from the regions that use each currency.
-    private static readonly Lazy<FrozenDictionary<string, int>> DisplayDigits = new(() => Cultures.Value.Values
-        .Select(culture => (Region: RegionOf(culture), culture.NumberFormat.CurrencyDecimalDigits))
-        .Where(entry => entry.Region is { ISOCurrencySymbol.Length: 3 })
-        .DistinctBy(entry => entry.Region!.ISOCurrencySymbol, StringComparer.Ordinal)
-        .ToFrozenDictionary(entry => entry.Region!.ISOCurrencySymbol, entry => entry.CurrencyDecimalDigits, StringComparer.Ordinal));
 
     /// <summary>True for a specific culture name as .NET spells it, such as <c>en-PK</c>. A neutral <c>en</c> has no region.</summary>
     /// <param name="name">The culture name.</param>
@@ -149,10 +144,10 @@ public static class ComposedCulture
         var culture = (CultureInfo)source.Clone();
         var number = culture.NumberFormat;
 
+        number.CurrencyDecimalDigits = Iso4217.MinorUnits(currency);
         if (!string.Equals(RegionOf(source)?.ISOCurrencySymbol, currency, StringComparison.Ordinal))
         {
             number.CurrencySymbol = currency;
-            number.CurrencyDecimalDigits = DisplayDigits.Value.TryGetValue(currency, out var digits) ? digits : Iso4217.MinorUnits(currency);
             number.CurrencyPositivePattern = SpacedPositivePattern[number.CurrencyPositivePattern];
             number.CurrencyNegativePattern = SpacedNegativePattern[number.CurrencyNegativePattern];
         }
