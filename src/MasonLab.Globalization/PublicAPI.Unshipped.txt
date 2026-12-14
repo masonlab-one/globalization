@@ -1,0 +1,49 @@
+#nullable enable
+MasonLab.Globalization.ComposedCulture
+MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DateFormatStyle.Culture = 0 -> MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DateFormatStyle.DayMonthNameYear = 4 -> MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DateFormatStyle.DayMonthYear = 2 -> MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DateFormatStyle.Iso = 1 -> MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DateFormatStyle.MonthDayYear = 3 -> MasonLab.Globalization.DateFormatStyle
+MasonLab.Globalization.DatePatterns
+MasonLab.Globalization.DigitGrouping
+MasonLab.Globalization.DigitGrouping.Culture = 0 -> MasonLab.Globalization.DigitGrouping
+MasonLab.Globalization.DigitGrouping.Lakh = 2 -> MasonLab.Globalization.DigitGrouping
+MasonLab.Globalization.DigitGrouping.Thousands = 1 -> MasonLab.Globalization.DigitGrouping
+MasonLab.Globalization.Digits
+MasonLab.Globalization.Iso4217
+MasonLab.Globalization.Iso4217Currency
+MasonLab.Globalization.Iso4217Currency.Code.get -> string!
+MasonLab.Globalization.Iso4217Currency.EnglishName.get -> string!
+MasonLab.Globalization.Iso4217Currency.IsFund.get -> bool
+MasonLab.Globalization.Iso4217Currency.MinorUnits.get -> int
+MasonLab.Globalization.Iso4217Currency.Number.get -> int
+MasonLab.Globalization.Money
+const MasonLab.Globalization.ComposedCulture.DefaultCultureName = "en-US" -> string!
+const MasonLab.Globalization.ComposedCulture.DefaultCurrency = "USD" -> string!
+const MasonLab.Globalization.Digits.ArabicIndicZero = '٠' -> char
+const MasonLab.Globalization.Digits.DevanagariZero = '०' -> char
+const MasonLab.Globalization.Digits.ExtendedArabicIndicZero = '۰' -> char
+override MasonLab.Globalization.Iso4217Currency.ToString() -> string!
+static MasonLab.Globalization.ComposedCulture.Create(string! cultureName, string! currency, MasonLab.Globalization.DateFormatStyle dateFormat = MasonLab.Globalization.DateFormatStyle.Culture, MasonLab.Globalization.DigitGrouping grouping = MasonLab.Globalization.DigitGrouping.Culture) -> System.Globalization.CultureInfo!
+static MasonLab.Globalization.ComposedCulture.CreateOrDefault(string? cultureName, string? currency, MasonLab.Globalization.DateFormatStyle dateFormat = MasonLab.Globalization.DateFormatStyle.Culture, MasonLab.Globalization.DigitGrouping grouping = MasonLab.Globalization.DigitGrouping.Culture) -> System.Globalization.CultureInfo!
+static MasonLab.Globalization.ComposedCulture.IsKnownCulture(string? name) -> bool
+static MasonLab.Globalization.ComposedCulture.TryCreate(string? cultureName, string? currency, MasonLab.Globalization.DateFormatStyle dateFormat, MasonLab.Globalization.DigitGrouping grouping, out System.Globalization.CultureInfo? culture) -> bool
+static MasonLab.Globalization.DatePatterns.LongDateWithoutWeekday(System.Globalization.CultureInfo! culture) -> string!
+static MasonLab.Globalization.Digits.ToAscii(string! text) -> string!
+static MasonLab.Globalization.Digits.ToNative(string! text, System.Globalization.CultureInfo! culture) -> string!
+static MasonLab.Globalization.Digits.ToScript(string! text, char zero) -> string!
+static MasonLab.Globalization.Iso4217.All.get -> System.Collections.Generic.IReadOnlyList<MasonLab.Globalization.Iso4217Currency!>!
+static MasonLab.Globalization.Iso4217.Get(string! code) -> MasonLab.Globalization.Iso4217Currency!
+static MasonLab.Globalization.Iso4217.IsCode(string? code) -> bool
+static MasonLab.Globalization.Iso4217.ListPublished.get -> System.DateOnly
+static MasonLab.Globalization.Iso4217.MinorUnits(string! code) -> int
+static MasonLab.Globalization.Iso4217.TryGet(string? code, out MasonLab.Globalization.Iso4217Currency? currency) -> bool
+static MasonLab.Globalization.Iso4217.TryNormalize(string? input, out string? code) -> bool
+static MasonLab.Globalization.Money.Format(decimal amount, string! currency, System.IFormatProvider? provider = null) -> string!
+static MasonLab.Globalization.Money.FormatInvariant(decimal amount, string! currency) -> string!
+static MasonLab.Globalization.Money.FormatLocal(decimal amount, string! currency, System.Globalization.CultureInfo? culture = null) -> string!
+static MasonLab.Globalization.Money.FromMinorUnits(long minorUnits, string! currency) -> decimal
+static MasonLab.Globalization.Money.Round(decimal amount, string! currency, System.MidpointRounding mode = System.MidpointRounding.AwayFromZero) -> decimal
+static MasonLab.Globalization.Money.ToMinorUnits(decimal amount, string! currency) -> long
