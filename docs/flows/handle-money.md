@@ -4,6 +4,36 @@ _Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
 `Money` rounds, converts and formats `decimal` amounts using the currency's ISO 4217 minor units.
 
+## Example
+
+The round trip of an amount through a payment provider, plus the three ways to format it.
+
+```csharp
+using System.Globalization;
+using MasonLab.Globalization;
+
+decimal total = 1499.995m;
+
+// 1. Round to what the currency can hold before you store or charge it.
+decimal rounded = Money.Round(total, "PKR");           // 1500.00
+decimal yen = Money.Round(1499.5m, "JPY");             // 1500
+
+// 2. Providers take integers in minor units (paisa, cents, fils).
+long minor = Money.ToMinorUnits(rounded, "PKR");       // 150000
+long fils = Money.ToMinorUnits(12.345m, "KWD");        // 12345
+
+// 3. The webhook sends minor units back; turn them into an amount.
+decimal received = Money.FromMinorUnits(minor, "PKR"); // 1500.00
+
+// 4. Format for people and for logs.
+var pk = ComposedCulture.Create("en-PK", "PKR", grouping: DigitGrouping.Lakh);
+Console.WriteLine(Money.Format(received, "PKR", pk));        // 1,500.00 PKR   (culture grouping, ISO code)
+Console.WriteLine(Money.FormatLocal(received, "PKR", pk));   // Rs1,500.00     (local symbol)
+Console.WriteLine(Money.FormatInvariant(received, "PKR"));   // 1,500.00 PKR   (same on every machine: logs, CSV)
+Console.WriteLine(Money.FormatInvariant(1499.5m, "JPY"));    // 1,500 JPY
+
+```
+
 ## From an amount to a payment provider and back
 
 ```mermaid

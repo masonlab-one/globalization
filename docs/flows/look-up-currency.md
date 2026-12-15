@@ -5,6 +5,40 @@ _Step 2 of 8 in the [reading order](../README.md#reading-order)._
 `Iso4217` answers questions about currency codes from a table compiled into the package, so it works the same on every
 machine, including containers with `InvariantGlobalization` on.
 
+## Example
+
+Validating a currency typed into a form, then reading its details.
+
+```csharp
+using MasonLab.Globalization;
+
+string input = " pkr ";
+
+// Trims and upper-cases, then checks the code is in the table.
+if (!Iso4217.TryNormalize(input, out var code))
+{
+    Console.WriteLine($"'{input}' is not an ISO 4217 currency code.");
+    return;
+}
+
+Iso4217Currency pkr = Iso4217.Get(code!);                // throws for an unknown code
+Console.WriteLine(pkr);                                  // PKR
+Console.WriteLine($"{pkr.EnglishName}, number {pkr.Number}, {pkr.MinorUnits} minor units"); // Pakistan Rupee, number 586, 2 minor units
+
+Console.WriteLine(Iso4217.IsCode("JPY"));                // True
+Console.WriteLine(Iso4217.MinorUnits("JPY"));            // 0
+Console.WriteLine(Iso4217.MinorUnits("KWD"));            // 3
+
+if (Iso4217.TryGet("XYZ", out var unknown) is false)
+{
+    Console.WriteLine("XYZ is not in the table");
+}
+
+// A currency dropdown, without fund codes such as CLF or USN.
+var options = Iso4217.All.Where(c => !c.IsFund).OrderBy(c => c.Code).Select(c => $"{c.Code} - {c.EnglishName}");
+Console.WriteLine($"{options.Count()} currencies, list published {Iso4217.ListPublished:yyyy-MM-dd}"); // 160 currencies, list published 2024-06-25
+```
+
 ## Flow
 
 ```mermaid

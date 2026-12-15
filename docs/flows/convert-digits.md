@@ -5,6 +5,34 @@ _Step 5 of 8 in the [reading order](../README.md#reading-order)._
 .NET parses and formats with ASCII digits only. `Digits` converts other scripts' digits in both directions, character
 by character, keeping everything else.
 
+## Example
+
+Accepting an amount typed on an Urdu keyboard, and showing a number back in the reader's script.
+
+```csharp
+using System.Globalization;
+using MasonLab.Globalization;
+
+// Parsing: .NET only reads ASCII digits, so convert first.
+string typed = "۱۲۵۰٫۵۰";                       // Urdu keyboard (Extended Arabic-Indic digits)
+string ascii = Digits.ToAscii(typed);           // "1250٫50"
+bool ok = decimal.TryParse(
+    ascii.Replace('٫', '.'),                     // the Arabic decimal separator, if your form allows it
+    NumberStyles.Number,
+    CultureInfo.InvariantCulture,
+    out decimal amount);
+Console.WriteLine($"{ok} {amount}");            // True 1250.50
+
+// Phone numbers and codes keep their other characters.
+Console.WriteLine(Digits.ToAscii("۰۳۰۰-۱۲۳۴۵۶۷")); // 0300-1234567
+
+// Displaying: the script you choose. (ur-PK in .NET uses Latin digits, so ToNative leaves them as they are.)
+Console.WriteLine(Digits.ToNative("Invoice 2026-0042", CultureInfo.GetCultureInfo("ur-PK"))); // Invoice 2026-0042
+Console.WriteLine(Digits.ToScript("2026-0042", Digits.ExtendedArabicIndicZero));     // ۲۰۲۶-۰۰۴۲  (Urdu, Persian)
+Console.WriteLine(Digits.ToScript("2026-0042", Digits.ArabicIndicZero));             // ٢٠٢٦-٠٠٤٢  (Arabic)
+Console.WriteLine(Digits.ToScript("2026-0042", Digits.DevanagariZero));              // २०२६-००४२  (Hindi)
+```
+
 ## Parsing user input
 
 ```mermaid
