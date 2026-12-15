@@ -7,7 +7,7 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-14
+## [0.1.0] - 2026-12-15
 
 ### Added
 - `ComposedCulture`: a culture, an ISO 4217 currency, a short-date style and a digit grouping composed into one
