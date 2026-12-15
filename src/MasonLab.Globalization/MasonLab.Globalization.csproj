@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <PackageId>MasonLab.Globalization</PackageId>
     <Description>Culture and money helpers for .NET with no dependencies: compose a culture, a currency and a date style into one read-only CultureInfo so ToString("C") and every formatter just work; ISO 4217 minor units, rounding and minor-unit conversion; the ISO code spaced from the amount ("PKR 209,090.70"); lakh/crore grouping; Urdu, Arabic and Persian digits in and out.</Description>
     <PackageTags>globalization;culture;currency;money;iso4217;formatting;localization;urdu;pakistan;pkr;lakh</PackageTags>
