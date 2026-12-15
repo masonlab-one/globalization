@@ -14,6 +14,7 @@ public sealed class Iso4217Tests
     [InlineData("CLF", 990, 4, "Unidad de Fomento")]
     [InlineData("XCG", 532, 2, "Caribbean Guilder")]
     [InlineData("ANG", 532, 2, "Netherlands Antillean Guilder")]
+    [InlineData("BGN", 975, 2, "Bulgarian Lev")]
     public void A_listed_code_carries_its_number_minor_units_and_name(string code, int number, int minorUnits, string name)
     {
         var currency = Iso4217.Get(code);
