@@ -1,6 +1,6 @@
 # Handle money amounts
 
-_Step 4 of 9 in the [reading order](../README.md#reading-order)._
+_Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
 `Money` rounds, converts and formats `decimal` amounts using the currency's ISO 4217 minor units.
 

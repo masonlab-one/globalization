@@ -1,7 +1,5 @@
 # Update the ISO 4217 table
 
-_Step 8 of 9 in the [reading order](../README.md#reading-order)._
-
 The currency table is generated C#, so the package needs no data file and works without culture data. A maintainer
 regenerates it when ISO publishes a new list.
 
@@ -41,11 +39,4 @@ sequenceDiagram
 - A second argument writes the table to another path (the tests use this).
 - Run it from the repository root with the .NET 10 SDK or later (file-based `dotnet run`).
 
-New currencies reach users through a package release; see [Release a version](release.md).
-
----
-
-<!-- nav -->
-- Previous: [Architecture](../architecture.md)
-- [Documentation home](../README.md)
-- Next: [Release a version](release.md)
+New currencies reach users through a package release; see [Release a version](../RELEASING.md).

@@ -7,6 +7,7 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/MasonLab.Globalization?label=downloads)](https://www.nuget.org/packages/MasonLab.Globalization)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/globalization#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/globalization/)
 
 Format amounts and dates the way each customer chose, with the tools .NET already has.
 

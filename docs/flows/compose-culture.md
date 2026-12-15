@@ -1,6 +1,6 @@
 # Compose a culture
 
-_Step 3 of 9 in the [reading order](../README.md#reading-order)._
+_Step 3 of 8 in the [reading order](../README.md#reading-order)._
 
 How `ComposedCulture` turns a culture name, a currency code, a date style and a digit grouping into one read-only
 `CultureInfo`.
