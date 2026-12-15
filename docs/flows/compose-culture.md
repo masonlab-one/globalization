@@ -5,6 +5,72 @@ _Step 3 of 8 in the [reading order](../README.md#reading-order)._
 How `ComposedCulture` turns a culture name, a currency code, a date style and a digit grouping into one read-only
 `CultureInfo`.
 
+## Example
+
+A complete ASP.NET Core app that stores each organization's choices and composes the culture once per request, so
+`{amount:C}` and `{date:d}` follow the organization everywhere.
+
+```csharp
+using System.Globalization;
+using MasonLab.Globalization;
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+// Per request: read the organization's settings (from your database) and set the culture for this request only.
+app.Use(async (context, next) =>
+{
+    var org = OrgSettings.For(context);
+    var culture = ComposedCulture.CreateOrDefault(org.Culture, org.Currency, org.DateFormat, org.Grouping);
+    CultureInfo.CurrentCulture = culture;   // numbers, money, dates
+    CultureInfo.CurrentUICulture = culture; // resource lookups
+    await next();
+});
+
+app.MapGet("/invoice", () =>
+{
+    var total = 12345678.5m;
+    var due = new DateTime(2026, 10, 15);
+    return $"{total:C} due {due:d}";
+});
+
+app.Run();
+
+public sealed record OrgSettings(string? Culture, string? Currency, DateFormatStyle DateFormat, DigitGrouping Grouping)
+{
+    // Stand-in for a database lookup by tenant.
+    public static OrgSettings For(HttpContext context) =>
+        new("en-PK", "PKR", DateFormatStyle.DayMonthNameYear, DigitGrouping.Lakh);
+}
+```
+
+`GET /invoice` returns ``Rs1,23,45,678.50 due 15 Oct 2026``.
+
+Outside a request, compose directly and pick the entry point by how much you trust the input:
+
+```csharp
+using System.Globalization;
+using MasonLab.Globalization;
+
+// Trusted values (constants, already validated): throws on a bad value.
+var pk = ComposedCulture.Create("en-PK", "PKR", DateFormatStyle.DayMonthNameYear, DigitGrouping.Lakh);
+
+// A stored row that may be stale: falls back to en-US / USD instead of failing the request.
+var safe = ComposedCulture.CreateOrDefault("xx-NOPE", "PKR");
+
+// Form input: tells you whether it worked.
+if (!ComposedCulture.TryCreate("ur-PK", "pkr", DateFormatStyle.Iso, DigitGrouping.Thousands, out CultureInfo? ur))
+{
+    Console.WriteLine("Unknown culture or currency");
+}
+
+Console.WriteLine(1234567.891m.ToString("C", pk));    // Rs12,34,567.89
+Console.WriteLine(new DateTime(2026, 10, 15).ToString("d", pk)); // 15 Oct 2026
+Console.WriteLine(safe.Name);                          // en-US (fallback)
+Console.WriteLine(1234567.891m.ToString("C", ur));    // Rs1,234,567.89
+Console.WriteLine(new DateTime(2026, 10, 15).ToString("d", ur)); // 2026-10-15
+```
+
 ## Entry points
 
 ```mermaid

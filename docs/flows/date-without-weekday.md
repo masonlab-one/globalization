@@ -5,6 +5,36 @@ _Step 6 of 8 in the [reading order](../README.md#reading-order)._
 History lists and audit lines read better without the weekday ("15 October 2026", not "Thursday, 15 October 2026").
 .NET has no such pattern, so `DatePatterns.LongDateWithoutWeekday(culture)` derives one from the culture's long date.
 
+## Example
+
+A history list that shows "15 October 2026" rather than "Thursday, 15 October 2026", in any culture.
+
+```csharp
+using System.Globalization;
+using MasonLab.Globalization;
+
+var date = new DateTime(2026, 10, 15);
+
+foreach (var name in new[] { "en-US", "en-GB", "en-PK", "de-DE", "ur-PK" })
+{
+    var culture = CultureInfo.GetCultureInfo(name);
+    string pattern = DatePatterns.LongDateWithoutWeekday(culture);
+    Console.WriteLine($"{name}: {date.ToString(pattern, culture)}   (long date: {date.ToString("D", culture)})");
+}
+```
+
+Output:
+
+```text
+en-US: October 15, 2026   (long date: Thursday, October 15, 2026)
+en-GB: 15 October 2026   (long date: Thursday 15 October 2026)
+en-PK: 15 October 2026   (long date: Thursday, 15 October 2026)
+de-DE: 15. Oktober 2026   (long date: Donnerstag, 15. Oktober 2026)
+ur-PK: 15 اکتوبر، 2026   (long date: جمعرات، 15 اکتوبر، 2026)
+```
+
+Compute the pattern once per culture (for example, once per request) and reuse it for every row.
+
 ## Flow
 
 ```mermaid
