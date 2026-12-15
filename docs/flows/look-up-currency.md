@@ -32,8 +32,7 @@ Use `IsCode` to validate a stored value, and `TryNormalize` for what a user type
 
 - Every code in ISO 4217 "list one" that has numeric minor units: current currencies and funds.
 - Codes added by amendments after the list the table was built from (for example `XCG`).
-- Withdrawn codes that the list still carries (such as `ANG` and `BGN`), so amounts stored in them still round and
-  format.
+- Withdrawn codes (such as `ANG` and `BGN`) stay, so amounts already stored in them still round and format.
 - Precious metals, the SDR, test codes and "no currency" are left out: they are not money amounts.
 
 `Iso4217.ListPublished` gives the publication date of the list used. See

@@ -24,6 +24,8 @@ sequenceDiagram
     Tool->>Tool: read the publication date
     Tool->>Tool: keep entries with numeric minor units, one row per code
     Tool->>Tool: add amendments the list does not carry yet
+    Tool->>File: read the current table
+    Tool->>Tool: keep its rows whose codes the new list no longer carries (withdrawn)
     Tool->>File: write the table (code, number, minor units, name, fund flag) and the published date
     M->>M: dotnet test, review the diff, add a CHANGELOG line
 ```
@@ -34,9 +36,9 @@ sequenceDiagram
 - **Money only.** Entries without numeric minor units (gold, silver, SDR, test codes, "no currency") are skipped.
 - **Amendments overlay.** Codes ISO added after the list was published are listed in the tool with their amendment
   number. An overlay entry is skipped once the list itself contains the code, so it can stay until the next clean-up.
-- **Withdrawn codes.** The tool writes only what the list (plus the overlay) contains. A code ISO has withdrawn but
-  still lists during its transition period stays; once a newer list drops it, add it to the overlay before
-  regenerating, or it disappears from the table. Check the diff for removed rows.
+- **Nothing is removed.** Rows of the current table whose code the new list (and the overlay) no longer carries are
+  withdrawn currencies; they are kept with the values they had, so stored amounts in them still round and format.
+- A second argument writes the table to another path (the tests use this).
 - Run it from the repository root with the .NET 10 SDK or later (file-based `dotnet run`).
 
 New currencies reach users through a package release; see [Release a version](release.md).
