@@ -21,9 +21,7 @@ step to its flow page; every page ends with links to the previous and next page 
 | 8 | [Update the ISO 4217 table](flows/update-iso4217.md) | How the built-in currency table is regenerated. |
 | 9 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/globalization#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **Composed culture:** a clone of a .NET culture with the currency, date style and digit grouping you chose, made
   read-only and cached.
