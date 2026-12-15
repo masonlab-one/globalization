@@ -7,6 +7,11 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+### Fixed
+- `tools/UpdateIso4217.cs` now keeps codes that a newer ISO 4217 list no longer carries (withdrawn currencies such as
+  `ANG` and `BGN`), as the README says. Before, regenerating the table dropped them. A test runs the tool on a saved
+  list.
+
 ### Changed
 - A new test checks that every source file holds one type, named like the file.
 
