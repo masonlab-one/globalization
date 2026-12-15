@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.Globalization/MasonLab.Globalization.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.Globalization.InvariantTests/MasonLab.Globalization.InvariantTests.csproj" />
+    <Project Path="tests/MasonLab.Globalization.Tests/MasonLab.Globalization.Tests.csproj" />
+  </Folder>
+</Solution>
