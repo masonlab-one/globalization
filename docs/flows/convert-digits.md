@@ -1,6 +1,6 @@
 # Convert digits
 
-_Step 5 of 9 in the [reading order](../README.md#reading-order)._
+_Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 .NET parses and formats with ASCII digits only. `Digits` converts other scripts' digits in both directions, character
 by character, keeping everything else.

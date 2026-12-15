@@ -17,9 +17,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 4 | [Handle money amounts](flows/handle-money.md) | `Money`: rounding, minor units for payment providers, and the three formats. |
 | 5 | [Convert digits](flows/convert-digits.md) | `Digits`: Urdu, Arabic and other digits in and out. |
 | 6 | [Format dates without the weekday](flows/date-without-weekday.md) | `DatePatterns.LongDateWithoutWeekday`. |
-| 7 | [Architecture](architecture.md) | The types and how they depend on each other. |
-| 8 | [Update the ISO 4217 table](flows/update-iso4217.md) | How the built-in currency table is regenerated. |
-| 9 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
+| 7 | [API reference](reference.md) | Every public type, setting and option in one place, and the behaviour you can rely on. |
+| 8 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the errors people hit first, and answers to common questions. |
 
 ## Terms
 

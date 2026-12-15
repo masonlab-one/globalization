@@ -1,6 +1,6 @@
 # Format dates without the weekday
 
-_Step 6 of 9 in the [reading order](../README.md#reading-order)._
+_Step 6 of 8 in the [reading order](../README.md#reading-order)._
 
 History lists and audit lines read better without the weekday ("15 October 2026", not "Thursday, 15 October 2026").
 .NET has no such pattern, so `DatePatterns.LongDateWithoutWeekday(culture)` derives one from the culture's long date.
@@ -31,4 +31,4 @@ regular expression has a one-second timeout as a guard.
 <!-- nav -->
 - Previous: [Convert digits](convert-digits.md)
 - [Documentation home](../README.md)
-- Next: [Architecture](../architecture.md)
+- Next: [API reference](../reference.md)

@@ -1,10 +1,16 @@
 # Getting started
 
-_Step 1 of 9 in the [reading order](README.md#reading-order)._
+_Step 1 of 8 in the [reading order](README.md#reading-order)._
 
 Start here. This page takes one organization's stored settings from install to formatted amounts on a page and in a
 payment request, and links each step to the page that explains it in depth. Read it top to bottom once; then use the
 flow pages as reference.
+
+## Requirements
+
+- .NET 10 or .NET 11. No other packages.
+- Culture formatting uses the operating system's culture data (ICU), which Windows, macOS and most Linux images have.
+  The currency table, `Money.FormatInvariant` and `Digits.ToAscii` work without it.
 
 ## The journey
 
@@ -71,9 +77,7 @@ Details: [Convert digits](flows/convert-digits.md).
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Keeping the currency table current: [Update the ISO 4217 table](flows/update-iso4217.md).
-- Shipping a change to the package itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 
